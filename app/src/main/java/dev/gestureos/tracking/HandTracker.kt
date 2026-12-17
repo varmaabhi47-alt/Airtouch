@@ -15,17 +15,36 @@ data class HandResult(val normalizedLandmarks: List<Point3>, val inferenceMs: Fl
 
 /** Created, called, and closed on the same camera worker. VIDEO mode retains temporal tracking. */
 class HandTracker(context: Context, config: RecognitionConfig) : AutoCloseable {
-    private val landmarker = HandLandmarker.createFromOptions(
-        context,
-        HandLandmarker.HandLandmarkerOptions.builder()
-            .setBaseOptions(BaseOptions.builder().setModelAssetPath("hand_landmarker.task").setDelegate(Delegate.CPU).build())
-            .setRunningMode(RunningMode.VIDEO)
-            .setNumHands(1)
-            .setMinHandDetectionConfidence(config.minDetectionConfidence)
-            .setMinHandPresenceConfidence(config.minPresenceConfidence)
-            .setMinTrackingConfidence(config.minTrackingConfidence)
-            .build(),
-    )
+    // GPU is attempted first on real ARM64 devices. Some vendor drivers reject it,
+    // so task creation must retry with CPU rather than taking down camera tracking.
+    private fun create(delegate: Delegate): HandLandmarker =
+        HandLandmarker.createFromOptions(
+            context,
+            HandLandmarker.HandLandmarkerOptions.builder()
+                .setBaseOptions(BaseOptions.builder().setModelAssetPath("hand_landmarker.task").setDelegate(delegate).build())
+                .setRunningMode(RunningMode.VIDEO)
+                .setNumHands(1)
+                .setMinHandDetectionConfidence(config.minDetectionConfidence)
+                .setMinHandPresenceConfidence(config.minPresenceConfidence)
+                .setMinTrackingConfidence(config.minTrackingConfidence)
+                .build(),
+        )
+
+    val activeDelegate: Delegate
+    private val landmarker: HandLandmarker
+
+    init {
+        val gpuAttempt = runCatching { create(Delegate.GPU) }
+        if (gpuAttempt.isSuccess) {
+            landmarker = gpuAttempt.getOrThrow()
+            activeDelegate = Delegate.GPU
+        } else {
+            // Keep the failure visible in logcat for diagnostics; CPU remains reliable fallback.
+            android.util.Log.w("AirTouchTracker", "GPU delegate unavailable; falling back to CPU", gpuAttempt.exceptionOrNull())
+            landmarker = create(Delegate.CPU)
+            activeDelegate = Delegate.CPU
+        }
+    }
 
     fun detect(uprightBitmap: Bitmap, timestampMs: Long): HandResult {
         val image = BitmapImageBuilder(uprightBitmap).build()
