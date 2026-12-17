@@ -83,15 +83,15 @@ adb -d shell am start -n dev.gestureos/.MainActivity
 2. Try **Enable in-app cursor** and select a few targets to check pointing and
    pinching. The tuning controls let you adjust sensitivity, smoothing and timing.
 3. For launcher and other-app control, open **Accessibility settings** from
-   GestureOS. Under Downloaded/Installed apps, enable **GestureOS cursor control**
+   AirTouch. Under Downloaded/Installed apps, enable **AirTouch cursor control**
    and accept Android's prompt.
-4. If Android shows **Restricted setting**, open **Settings → Apps → GestureOS → ⋮ →
+4. If Android shows **Restricted setting**, open **Settings → Apps → AirTouch → ⋮ →
    Allow restricted settings**, then return to Accessibility to enable the service.
-5. Return to GestureOS and turn on **Enable system-wide cursor**. This also enables
+5. Return to AirTouch and turn on **Enable system-wide cursor**. This also enables
    background tracking. Press Home and try pointing, pinching and scrolling.
 
 System-wide control, the in-app cursor and gesture volume are mutually exclusive.
-In-app cursor and volume actions require GestureOS to be visible. Control modes
+In-app cursor and volume actions require AirTouch to be visible. Control modes
 start off on a cold launch. Rotation, screen lock and service
 interruptions disarm system control, so enable it again when ready. Use **Stop
 camera** in the app or **Stop tracking** in the notification to finish.
