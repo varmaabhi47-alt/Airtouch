@@ -153,7 +153,7 @@ class CameraSession(
                 cameraObserver = observer
                 cameraState?.observe(owner, observer)
                 onReady()
-                Log.i(TAG, "Camera bound; session=$sessionGeneration; CPU; cap=${config.maxFps} FPS")
+                Log.i(TAG, "Camera bound; session=$sessionGeneration; delegate=${tracker?.activeDelegate}; cap=${config.maxFps} FPS")
             } catch (error: Exception) {
                 fail("Front camera could not start", error)
             }
