@@ -1,4 +1,6 @@
-# GestureControl
+# AirTouch
+
+AirTouch is a POCO X4 Pro 5G-focused adaptation of GestureControl.
 
 GestureControl lets you control an Android tablet or phone with hand gestures
 picked up by its front camera. It was developed and tested using a wall-mounted
@@ -40,7 +42,7 @@ and a working **front-facing camera**. Camera permission and manually enabled
 accessibility access are needed for system-wide control.
 
 Other compatible Android phones and tablets can use the setup steps below.
-Physical-device testing currently covers the **Nokia T20 running Android 13**.
+The upstream project was physically tested on a **Nokia T20 running Android 13**. AirTouch's first target for additional validation is the **POCO X4 Pro 5G (6 GB RAM, Android 13 / HyperOS)**; this device has not yet been physically tested with this fork.
 On a new device, check gesture recognition, cursor alignment in both orientations,
 background tracking and the Stop action. Camera quality and processing speed may
 require a different working distance or adjustments to the existing tuning controls.
@@ -96,7 +98,7 @@ camera** in the app or **Stop tracking** in the notification to finish.
 
 ## Status and roadmap
 
-**v0.6.2** has the core controls working on the **Nokia T20 running Android 13**.
+The upstream **v0.6.2** implementation has core controls working on the **Nokia T20 running Android 13**. AirTouch is currently validating the inherited implementation before device-specific tuning.
 Hand tracking, media volume, the system-wide cursor and pinch selection,
 four-direction scrolling, Back/Home, background camera tracking and the
 accessibility overlay have passed initial device testing.
