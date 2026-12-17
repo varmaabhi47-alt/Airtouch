@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">AirTouch</string>
-    <string name="subtitle">SYSTEM CURSOR + SCROLL + NAVIGATION · HANDS-FREE ANDROID CONTROL</string>
+    <string name="subtitle">HANDS-FREE CONTROL WITH YOUR FRONT CAMERA</string>
+    <string name="quick_start_title">QUICK START · TRY IT HERE FIRST</string>
+    <string name="quick_start_steps">1. Tap Start camera and allow camera access.\n2. Sit about an arm's length from the phone; keep one whole hand visible in good light.\n3. Turn on Enable in-app cursor below. Point with your index finger; pinch thumb and index together to tap a target.\n4. For other apps, first enable AirTouch cursor control in Accessibility settings, then turn on Enable system-wide cursor.\n5. To finish, tap Stop camera. Start with in-app mode; system-wide control is optional.</string>
     <string name="system_cursor_enable">Enable system-wide cursor</string>
     <string name="accessibility_settings">Accessibility settings</string>
     <string name="accessibility_service_name">AirTouch cursor control</string>
